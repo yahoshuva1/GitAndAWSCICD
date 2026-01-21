@@ -1,0 +1,133 @@
+Step-by-Step: Local Git → AWS CodeCommit
+1️⃣ Prepare your Local Project
+
+Make sure your project folder exists, e.g., Eclipse project:
+
+~/Downloads/awscicd
+
+
+Your project may include:
+
+src/
+
+.project, .classpath
+
+.settings/
+(ignore binary files like bin/ in .gitignore later)
+
+2️⃣ Initialize Git Locally
+
+Open terminal / Git Bash in your project folder:
+
+cd ~/Downloads/awscicd
+git init
+git add .
+git commit -m "Initial commit – Eclipse project"
+
+
+What this does:
+
+git init → Creates a Git repository
+
+git add . → Stages all project files
+
+git commit -m → Commits them to local repo
+
+3️⃣ Create a CodeCommit Repository in AWS
+
+Log into AWS Console → CodeCommit
+
+Click Create repository
+
+Repository name: awscicd
+
+Description: optional
+
+Choose HTTPS (simplest for IAM users)
+
+Repository is created → AWS shows HTTPS URL:
+
+https://git-codecommit.ap-south-1.amazonaws.com/v1/repos/awscicd
+
+4️⃣ Generate IAM Git Credentials
+
+(Required for HTTPS push)
+
+Go to IAM → Users → your user → Security credentials
+
+Scroll: HTTPS Git credentials for AWS CodeCommit
+
+Click Generate credentials
+
+Copy Username & Password → used for Git push
+
+5️⃣ Connect Local Repo to CodeCommit
+
+Option A (replace origin): if you only want AWS remote:
+
+git remote set-url origin https://git-codecommit.ap-south-1.amazonaws.com/v1/repos/awscicd
+
+
+Option B (add second remote): keep GitHub and AWS both:
+
+git remote add codecommit https://git-codecommit.ap-south-1.amazonaws.com/v1/repos/awscicd
+
+
+Verify remotes:
+
+git remote -v
+
+
+Example output for Option B:
+
+origin      https://github.com/yahoshuva1/awscicd.git (fetch)
+origin      https://github.com/yahoshuva1/awscicd.git (push)
+codecommit  https://git-codecommit.ap-south-1.amazonaws.com/v1/repos/awscicd (fetch)
+codecommit  https://git-codecommit.ap-south-1.amazonaws.com/v1/repos/awscicd (push)
+
+6️⃣ Push Code to CodeCommit
+
+Make sure branch is main:
+
+git branch -M main
+
+
+Push to CodeCommit:
+
+# Option A
+git push -u origin main
+
+# OR Option B (if AWS is secondary remote)
+git push -u codecommit main
+
+
+Enter IAM Git credentials (HTTPS username & password) when prompted
+
+✅ Code is now in AWS CodeCommit
+
+7️⃣ Verify in AWS Console
+
+Go to CodeCommit → awscicd repository
+
+Files and folders should appear
+
+8️⃣ Optional Best Practices
+
+Create .gitignore for Eclipse:
+
+bin/
+.settings/
+.classpath
+.project
+
+
+Cache HTTPS credentials for easier pushes:
+
+git config --global credential.helper store
+
+
+Continue working:
+
+git add .
+git commit -m "Your message"
+git push
